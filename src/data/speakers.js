@@ -138,8 +138,8 @@ export const speakers = [
     },
     talk: {
       title: {
-        ja: '100,000 Words of Self-Analysis: Why You Don’t Have to Pick the “Real” You',
-        en: '100,000 Words of Self-Analysis: Why You Don’t Have to Pick the “Real” You',
+        ja: 'My Own Life Hack: 3 Questions to Understand Your Contradiction',
+        en: 'My Own Life Hack: 3 Questions to Understand Your Contradiction',
       },
       language: {
         ja: '英語スピーチ',
