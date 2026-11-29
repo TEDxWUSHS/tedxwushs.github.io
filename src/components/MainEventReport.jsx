@@ -1,6 +1,7 @@
 import { ExternalLink } from 'lucide-react';
 import { useLanguage } from '../i18n/LanguageContext';
 import { mainEventPhotos, mainEventDocuments } from '../data/mainEventArchive';
+import { flickrUrl } from '../data/socialLinks';
 import './MainEventReport.css';
 
 const MainEventReport = () => {
@@ -14,6 +15,10 @@ const MainEventReport = () => {
             <h2 id="main-event-gallery-title" lang="en">Gallery</h2>
             <p>{ja ? 'ステージ、客席、トークのひとこまを写真でご紹介します。' : 'Scenes from the stage, audience, and talks.'}</p>
           </header>
+          <a className="main-event-report__flickr" href={flickrUrl} target="_blank" rel="noopener noreferrer">
+            {ja ? 'Flickrで写真を見る（別タブ）' : 'View photos on Flickr (new tab)'}
+            <ExternalLink size={18} aria-hidden="true" />
+          </a>
           <div className="main-event-gallery">
             {mainEventPhotos.map(photo => (
               <figure key={photo.id}>

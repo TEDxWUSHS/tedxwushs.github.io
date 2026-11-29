@@ -6,6 +6,8 @@
 .main-event-report a { color: var(--ted-red); }
 .main-event-documents a { display: inline-flex; align-items: center; gap: .5rem; min-height: 44px; font-weight: 700; }
 .main-event-report a:focus-visible { outline: 3px solid white; outline-offset: 5px; }
+.main-event-report__flickr { display: inline-flex; align-items: center; gap: .75rem; min-height: 44px; padding: .75rem 1rem; margin-bottom: 2rem; border: 1px solid #555; border-radius: 6px; font-weight: 700; }
+.main-event-report__flickr:hover { border-color: var(--ted-red); background: #1a1a1a; }
 .main-event-report__heading { margin-bottom: 2.5rem; }
 .main-event-report__heading > p:last-child { color: #aaa; margin-top: 1rem; line-height: 1.8; }
 .main-event-gallery { columns: 2; column-gap: 2rem; }

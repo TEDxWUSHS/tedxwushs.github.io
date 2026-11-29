@@ -1,6 +1,12 @@
 import { Link } from 'react-router-dom';
 import logoRed from '../assets/logo_red.png';
-import { Instagram, Twitter, Youtube, Mail } from 'lucide-react';
+import { Mail } from 'lucide-react';
+import { flickrUrl } from '../data/socialLinks';
+import instagramLogo from '../assets/social/instagram-white.svg';
+import xLogo from '../assets/social/x-white.svg';
+import noteLogo from '../assets/social/note-white.svg';
+import youtubeLogo from '../assets/social/youtube-white.png';
+import flickrLogo from '../assets/social/flickr-monochrome.png';
 
 const Footer = () => {
   const currentYear = new Date().getFullYear();
@@ -34,8 +40,8 @@ const Footer = () => {
           <div className="footer-social">
             <h4>Connect</h4>
             <div className="social-icons">
-              <a href="https://www.instagram.com/tedxwushs/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><Instagram size={24} aria-hidden="true" /></a>
-              <a href="https://x.com/TEDxWUSHS" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)"><Twitter size={24} aria-hidden="true" /></a>
+              <a href="https://www.instagram.com/tedxwushs/" target="_blank" rel="noopener noreferrer" aria-label="TEDxWUSHS Youth on Instagram" title="Instagram"><img className="social-brand-logo" src={instagramLogo} width="32" height="32" alt="" /></a>
+              <a href="https://x.com/TEDxWUSHS" target="_blank" rel="noopener noreferrer" aria-label="TEDxWUSHS Youth on X" title="X"><img className="social-brand-logo" src={xLogo} width="32" height="32" alt="" /></a>
               <a
                 href="https://note.com/tedx_wushs_youth"
                 target="_blank"
@@ -43,15 +49,25 @@ const Footer = () => {
                 aria-label="TEDxWUSHS Youth on note"
                 title="note"
               >
-                <span className="note-wordmark" aria-hidden="true">note</span>
+                <img className="social-brand-logo social-brand-logo--note" src={noteLogo} width="48" height="48" alt="" />
               </a>
               <a
                 href="https://www.youtube.com/@TEDxWUSHSYouth"
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="TEDxWUSHS Youth on YouTube"
+                title="YouTube"
               >
-                <Youtube size={24} aria-hidden="true" />
+                <img className="social-brand-logo social-brand-logo--youtube" src={youtubeLogo} width="48" height="48" alt="" />
+              </a>
+              <a
+                href={flickrUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="TEDxWUSHS Youth on Flickr"
+                title="Flickr"
+              >
+                <img className="social-brand-logo social-brand-logo--flickr" src={flickrLogo} width="40" height="24" alt="" />
               </a>
               <a href="mailto:tedxwushs@gmail.com" aria-label="Email"><Mail size={24} aria-hidden="true" /></a>
             </div>
@@ -151,25 +167,41 @@ const Footer = () => {
           display: inline-flex;
           align-items: center;
           justify-content: center;
-          width: 44px;
-          min-width: 44px;
-          height: 44px;
-          color: var(--ted-white);
-          border-radius: 4px;
-          transition: var(--transition-smooth);
+          width: 48px;
+          min-width: 48px;
+          height: 48px;
+          color: #fff;
+          background: #111;
+          border: 1px solid #333;
+          border-radius: 10px;
+          overflow: hidden;
+          transition: border-color 0.2s ease, transform 0.2s ease;
         }
 
-        .note-wordmark {
-          font-size: 0.72rem;
-          font-weight: 800;
-          letter-spacing: -0.03em;
-          line-height: 1;
-          text-transform: lowercase;
+        .social-brand-logo {
+          display: block;
+          width: 32px;
+          height: 32px;
+          object-fit: contain;
+        }
+
+        .social-brand-logo--note,
+        .social-brand-logo--youtube {
+          width: 48px;
+          height: 48px;
+          max-width: 100%;
+        }
+
+        .social-brand-logo--flickr {
+          width: 40px;
+          height: 24px;
+          filter: invert(1);
         }
 
         .social-icons a:hover {
-          color: var(--ted-red);
-          transform: translateY(-3px);
+          color: #fff;
+          border-color: var(--ted-red);
+          transform: translateY(-2px);
         }
 
         .footer-handle {
