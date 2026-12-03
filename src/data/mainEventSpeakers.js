@@ -13,6 +13,18 @@ const eventOrder = [
   ['horise-yoshito', horise], ['enomoto-takayuki', enomoto],
   ['kuroki-yuto', kuroki], ['kogure-masahisa', kogure], ['reon-hiruma', hiruma],
 ];
+const talkVideoIds = {
+  'takezawa-mamoru': 'OhqTLRa9I-M',
+  'hasegawa-keisuke': '93dIslPAyvg',
+  'horise-yoshito': 'yxQMZreTl-w',
+  'enomoto-takayuki': 'vPjZAHMxy5Y',
+  'kuroki-yuto': '4m10ciEpzpk',
+  'kogure-masahisa': '7jcIwenNgko',
+  'reon-hiruma': 'Z8mjc3QIEK8',
+};
+
 export const mainEventSpeakers = eventOrder.map(([id, poster]) => ({
   ...speakers.find(speaker => speaker.id === id), poster,
+  talkVideoUrl: `https://www.youtube.com/watch?v=${talkVideoIds[id]}`,
+  talkEmbedUrl: `https://www.youtube-nocookie.com/embed/${talkVideoIds[id]}?rel=0`,
 }));

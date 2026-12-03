@@ -1,7 +1,7 @@
 import { motion, useReducedMotion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { ArrowUpRight } from 'lucide-react';
-import { mainEventCover } from '../data/mainEventArchive';
+import { mainEventCover, mainEventTalkPlaylist } from '../data/mainEventArchive';
 import { useLanguage } from '../i18n/LanguageContext';
 
 const heroCopy = {
@@ -11,7 +11,8 @@ const heroCopy = {
     deadlineDate: 'ご参加・ご協力ありがとうございました',
     programAction: '2026 メインイベントの記録を見る',
     allArchivesAction: 'イベントアーカイブ一覧',
-    archiveDescription: '当日の写真やオープニングムービー、登壇者とトークの紹介をアーカイブで公開しています。',
+    watchTalksAction: '公式プレイリストを見る（別タブ）',
+    archiveDescription: '2026メインイベント「Breakshot」の公式プレイリストがYouTubeで全世界に公開されました。当日の写真や登壇者・トークの紹介とあわせて、アーカイブをご覧ください。',
   },
   en: {
     description: 'TEDxWUSHS Youth is an independently organized TEDx event led by students at Waseda University Senior High School. From our school, we explore the power of ideas to change everything.',
@@ -19,7 +20,8 @@ const heroCopy = {
     deadlineDate: 'Thank you for joining and supporting us',
     programAction: 'Explore the Main Event',
     allArchivesAction: 'All Event Archives',
-    archiveDescription: 'Revisit the day through photographs, the opening movie, and speaker and talk introductions in our archive.',
+    watchTalksAction: 'Watch the official playlist (new tab)',
+    archiveDescription: 'The official playlist for our 2026 main event “Breakshot” is now available worldwide on YouTube. Explore the archive for photographs and speaker and talk introductions.',
   }
 };
 
@@ -58,7 +60,8 @@ const Hero = () => {
           </p>
           <p className="hero-description">{copy.archiveDescription}</p>
           <div className="hero-cta">
-            <Link to="/archives/2026/main-event" className="btn btn-primary">{copy.programAction}</Link>
+            <a href={mainEventTalkPlaylist.url} target="_blank" rel="noopener noreferrer" className="btn btn-primary">{copy.watchTalksAction} ↗</a>
+            <Link to="/archives/2026/main-event" className="btn btn-outline">{copy.programAction}</Link>
             <Link to="/archives" className="btn btn-outline">{copy.allArchivesAction}</Link>
           </div>
         </motion.div>

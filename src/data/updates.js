@@ -239,6 +239,14 @@ const pastUpdates = [
 
 export const siteUpdates = [
   {
+    id: 'main-event-2026-talks-released', publishedAt: '2026-12-03', category: 'Talks', featured: true,
+    href: '/archives/2026/main-event#event-talks',
+    copy: {
+      ja: { title: '2026メインイベントのトーク動画が世界に向けて公開されました', summary: 'TEDxWUSHS Youth 2026「Breakshot」の公式プレイリストがYouTubeで公開されました。お待ちいただいた皆さま、ありがとうございます。当日のアイデアを、ぜひ動画でもご覧ください。', action: 'トーク動画の公開案内を見る' },
+      en: { title: 'Our 2026 main event talks are now available worldwide', summary: 'The official playlist for TEDxWUSHS Youth 2026 “Breakshot” is now available on YouTube. Thank you for your patience. Explore the ideas shared on stage through the talk videos.', action: 'Explore the talk release announcement' },
+    },
+  },
+  {
     id: 'main-event-2026-photo-archive', publishedAt: '2026-11-03', category: 'Event Archives', featured: true,
     href: '/archives/2026/main-event',
     copy: {

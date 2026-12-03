@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import { useLanguage } from '../i18n/LanguageContext';
 import { eventSchedule } from '../data/event';
-import { mainEventCover, mainEventOpeningMovie } from '../data/mainEventArchive';
+import { mainEventCover, mainEventOpeningMovie, mainEventTalkPlaylist } from '../data/mainEventArchive';
 import { mainEventSpeakers } from '../data/mainEventSpeakers';
 import { organizers } from '../data/organizers';
 import MainEventReport, { EventPamphlets } from '../components/MainEventReport';
@@ -10,7 +10,7 @@ import './MainEventArchive.css';
 const chapters = [
   ['event-introduction', 'Introduction', { ja: '開催年・テーマ、このアーカイブの紹介と代表写真', en: 'Event year, theme, introduction to the archive, and cover photo' }],
   ['event-overview', 'Overview', { ja: '開催概要、オープニングムービー、当日のタイムテーブル、配布パンフレット', en: 'Event details, opening movie, timetable, and the event pamphlet' }],
-  ['event-speakers', 'Speakers & Talks', { ja: '登壇者7名のプロフィールと講演タイトル・使用言語・トーク紹介', en: 'Seven speaker profiles, talk titles, languages, and introductions' }],
+  ['event-speakers', 'Speakers & Talks', { ja: '公開された公式プレイリスト、登壇者7名のプロフィールと講演タイトル・使用言語・トーク紹介', en: 'The official talk playlist, seven speaker profiles, talk titles, languages, and introductions' }],
   ['event-gallery', 'Gallery', { ja: '登壇中のステージ、客席、会場のロゴなど当日の写真', en: 'Photographs of talks, the audience, and the TEDx letters' }],
   ['event-team', 'Team', { ja: '2026年の運営メンバーと担当、ご協力いただいた皆さまへのリンク', en: 'The 2026 organizing team, their roles, and acknowledgements' }],
 ];
@@ -82,9 +82,10 @@ const MainEventArchivePage = () => {
         <h2 id="event-speakers-title" lang="en">Speakers &amp; Talks</h2>
         <p className="main-event-lead">{ja ? '当日のプログラム順に、7名の登壇者のプロフィールと、それぞれのトークをご紹介します。' : 'Meet the seven speakers and explore their talks, in program order.'}</p>
         <aside className="main-event-talks-notice" aria-labelledby="event-talks-release-title">
-          <h3 id="event-talks-release-title">{ja ? 'トーク動画の公開について' : 'Talk video updates'}</h3>
-          <p>{ja ? 'トーク動画がTED公式YouTubeチャンネルで公開されるまでには、もう少し時間がかかります。公開まで今しばらくお待ちください。公開されましたら公式SNSでお知らせしますので、引き続きフォローしてお待ちいただけますと幸いです。' : 'It will take a little more time for the talk videos to be published on TED’s official YouTube channel. Thank you for your patience. We will announce their release on our official social media channels, so please keep following us for updates.'}</p>
+          <h3 id="event-talks-release-title">{ja ? 'トーク動画が全世界に公開されました' : 'Our talks are now available worldwide'}</h3>
+          <p>{ja ? 'TEDxWUSHS Youth 2026「Breakshot」の公式プレイリストがYouTubeで公開されました。公開をお待ちいただいた皆さま、ありがとうございます。当日会場で生まれたアイデアを、ぜひ動画でもご覧いただき、身近な方にもお届けください。今後の活動も公式SNSでお知らせします。' : 'The official playlist for TEDxWUSHS Youth 2026 “Breakshot” is now available on YouTube. Thank you for waiting. Watch the ideas shared on stage and share them with others. Follow our official social media channels for future updates.'}</p>
           <div>
+            <a href={mainEventTalkPlaylist.url} target="_blank" rel="noopener noreferrer">{ja ? 'YouTubeで公式プレイリストを見る（別タブ）' : 'Watch the official playlist on YouTube (new tab)'} ↗</a>
             <a href="https://www.instagram.com/tedxwushs/" target="_blank" rel="noopener noreferrer">Instagram ↗</a>
             <a href="https://x.com/TEDxWUSHS" target="_blank" rel="noopener noreferrer">X ↗</a>
           </div>
@@ -102,6 +103,17 @@ const MainEventArchivePage = () => {
                 <p className="main-event-eyebrow">{speaker.talk.language[language]}</p>
                 <h4>{speaker.talk.title[language]}</h4>
                 <p>{speaker.talk.description[language]}</p>
+                <div className="main-event-movie main-event-talk-video">
+                  <iframe
+                    src={speaker.talkEmbedUrl}
+                    title={`${speaker.name[language]} — ${speaker.talk.title[language]}`}
+                    loading="lazy"
+                    allow="encrypted-media; picture-in-picture; fullscreen"
+                    referrerPolicy="strict-origin-when-cross-origin"
+                    allowFullScreen
+                  />
+                </div>
+                <a href={speaker.talkVideoUrl} target="_blank" rel="noopener noreferrer" aria-label={ja ? `${speaker.name.ja}さんのトークをYouTubeで見る（別タブ）` : `Watch ${speaker.name.en}’s talk on YouTube (new tab)`}>{ja ? 'YouTubeでトークを見る（別タブ）' : 'Watch the talk on YouTube (new tab)'} ↗</a>
               </div>
             </div>
           </article>

@@ -17,10 +17,10 @@ const EventArchivesPage = () => {
     },
     {
       title: 'TEDxWUSHS Youth — Breakshot',
-      description: isJapanese ? '2026年10月31日のメインイベントを、会場の写真と配布パンフレットで振り返ります。登壇者と当日のプログラムもご覧いただけます。' : 'Revisit our October 31, 2026 main event through photographs and the event pamphlet, alongside the speakers and program.',
+      description: isJapanese ? '2026年10月31日のメインイベントを、公開されたトーク動画、会場の写真、配布パンフレットで振り返ります。登壇者と当日のプログラムもご覧いただけます。' : 'Revisit our October 31, 2026 main event through the released talk videos, photographs, and event pamphlet, alongside the speakers and program.',
       image: mainEventCover.src,
       href: '/archives/2026/main-event',
-      status: isJapanese ? '当日の写真・配布資料' : 'Photos & event pamphlet',
+      status: isJapanese ? 'トーク動画公開・当日の写真・配布資料' : 'Talk videos, photos & event pamphlet',
     },
   ];
   return (

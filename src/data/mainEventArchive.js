@@ -2,6 +2,11 @@ import speakerPamphlet from '../assets/main-event-2026/speaker-pamphlet.webp';
 import timetablePamphlet from '../assets/main-event-2026/timetable-pamphlet.webp';
 export { mainEventPhotos, mainEventCover } from './mainEventGallery';
 
+export const mainEventTalkPlaylist = {
+  url: 'https://www.youtube.com/playlist?list=PLNhiBdV7J_7E',
+  embedUrl: 'https://www.youtube-nocookie.com/embed/videoseries?list=PLNhiBdV7J_7E',
+};
+
 export const mainEventOpeningMovie = {
   url: 'https://youtu.be/lkSY4hoaYSo',
   embedUrl: 'https://www.youtube-nocookie.com/embed/lkSY4hoaYSo?rel=0',

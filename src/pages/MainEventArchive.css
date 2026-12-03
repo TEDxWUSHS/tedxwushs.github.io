@@ -50,6 +50,7 @@
 .main-event-speakers a { display: flex; align-items: center; min-height: 44px; margin-top: .5rem; font-weight: 700; }
 .main-event-speaker-talk { padding-top: 1.5rem; margin-top: 1.5rem; border-top: 1px solid #444; }
 .main-event-speaker-talk h4 { font-size: clamp(1.3rem, 2.5vw, 1.8rem); line-height: 1.5; text-transform: none; overflow-wrap: anywhere; }
+.main-event-talk-video { margin: 1.5rem 0 .75rem; }
 .main-event-talks-notice { margin-bottom: 2.5rem; padding: 1.5rem; border: 1px solid #444; border-left: 3px solid var(--ted-red); background: #141414; border-radius: 6px; }
 .main-event-talks-notice h3 { font-size: 1.25rem; text-transform: none; }
 .main-event-talks-notice p { color: #bbb; line-height: 1.9; margin-top: .75rem; }
