@@ -9,7 +9,7 @@ import youtubeLogo from '../assets/social/youtube-white.png';
 import flickrLogo from '../assets/social/flickr-monochrome.png';
 
 const Footer = () => {
-  const currentYear = new Date().getFullYear();
+  const currentYear = Math.max(2027, new Date().getFullYear());
 
   return (
     <footer id="footer" className="footer" lang="en">
@@ -83,7 +83,7 @@ const Footer = () => {
         </div>
 
         <div className="footer-bottom">
-          <p>&copy; {currentYear} TEDxWUSHS Youth. All Rights Reserved.</p>
+          <p>&copy; 2026–{currentYear} TEDxWUSHS Youth. All Rights Reserved.</p>
         </div>
       </div>
 
