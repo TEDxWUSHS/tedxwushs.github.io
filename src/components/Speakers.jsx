@@ -254,6 +254,9 @@ const Speakers = ({ variant = 'preview' }) => {
         }
 
         .speaker-card__name {
+          -webkit-user-select: text;
+          user-select: text;
+          cursor: text;
           margin-bottom: 1rem;
           font-size: clamp(1.55rem, 3vw, 2rem);
           line-height: 1.1;
